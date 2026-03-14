@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дитяча вікторина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scene scene-left" aria-hidden="true"></div>
+    <div class="scene scene-right" aria-hidden="true"></div>
+    <div class="pattern" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <h1>Вікторина про багатого юнака</h1>
+      </header>
+
+      <main class="content">
+        <section class="quiz-panel" aria-labelledby="questionText">
+          <div class="question-card" id="questionCard">
+            <h2 class="question-text" id="questionText"></h2>
+            <div class="options-grid" id="optionsGrid" role="list"></div>
+          </div>
+
+          <div class="feedback-row">
+            <div class="feedback-box" id="feedbackBox" aria-live="polite">
+              Обери відповідь.
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="nav-button secondary" id="prevButton" type="button">
+              Попереднє
+            </button>
+            <button class="nav-button primary" id="checkButton" type="button" disabled>
+              Перевірити
+            </button>
+            <button class="nav-button secondary" id="nextButton" type="button">
+              Наступне
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <div class="question-count" id="questionCount">1/5</div>
+    </div>
+
+    <section
+      class="results-overlay"
+      id="resultsDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resultsTitle"
+      hidden
+    >
+      <div class="results-card">
+        <h2 id="resultsTitle">Чудово!</h2>
+        <p class="results-message" id="resultsMessage"></p>
+        <p class="results-score" id="resultsScore"></p>
+        <div class="results-actions">
+          <button class="nav-button primary" id="playAgainButton" type="button">
+            Грати ще раз
+          </button>
+          <button class="nav-button secondary" id="closeResultsButton" type="button">
+            Повернутися
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
